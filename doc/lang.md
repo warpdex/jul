@@ -151,7 +151,8 @@ include("helpers/util.yul")
 Which will inline the entire file. Note that the child file DOES NOT get its
 own scope. It exists within the current scope.
 
-Paths are relative to the current file's dirname.
+Paths are relative to the current file's dirname. If the file is not found
+there, each `-I <dir>` passed to `yulc` is searched in order.
 
 ## Macros
 
