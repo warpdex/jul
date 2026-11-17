@@ -611,10 +611,12 @@ function parseArgs(argv) {
         if (!next || !/^\d+$/.test(next))
           throw new Error(`Invalid option for: ${arg}.`);
 
-        options.runs = Number(next);
+        const runs = Number(next);
 
-        if (options.runs > 0xffffffff)
+        if (runs > 0xffffffff)
           throw new Error(`Invalid option for: ${arg}.`);
+
+        options.runs = runs;
 
         i += 1;
 
