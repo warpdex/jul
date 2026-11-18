@@ -51,7 +51,7 @@ const HELP = `
     --submit-proxy         verify proxy contract for explorer
     --no-metadata          do not append code hash to metadata
     -D[name][=[expr]]      macro definition
-    -O[level]              optimization level
+    -O[level]              optimization level (0-3, s for size)
     --runs <n>             optimizer runs
     -C, --contract <name>  select contract by name
     --cherry-pick <name>   pick subobject to compile/transform
@@ -368,7 +368,7 @@ function parseArgs(argv) {
     output: '-',
     decl: null,
     macros: [],
-    runs: 0,
+    runs: null,
     name: null,
     pick: null,
     builtins: true,
@@ -587,7 +587,7 @@ function parseArgs(argv) {
       }
 
       case '-O0': {
-        options.runs = 0;
+        options.runs = null;
         break;
       }
 
@@ -604,6 +604,11 @@ function parseArgs(argv) {
 
       case '-O3': {
         options.runs = 2000;
+        break;
+      }
+
+      case '-Os': {
+        options.runs = 0;
         break;
       }
 
@@ -1424,7 +1429,7 @@ function solc(arg0, filename, opts = {}) {
   };
 
   // https://github.com/ethereum/solidity/blob/e44b8b9/libsolidity/interface/StandardCompiler.cpp#L558
-  if (opts.runs) {
+  if (opts.runs != null) {
     let yulDetails = undefined;
 
     if (opts.deopt) {
